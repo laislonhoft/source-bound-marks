@@ -1,6 +1,7 @@
 import { ID, normalize } from "./core.mjs";
 
 export const FIGHTING = {
+  colossus: { label: "Hunter's Prey — Colossus Slayer / Assassino de Colossos", names: ["Colossus Slayer", "Assassino de Colossos", "Matador de Colossos", "Caçador de Colossos"] },
   greatWeaponFighting: { label: "Great Weapon Fighting / Combate com Armas Grandes (2024)", names: ["Great Weapon Fighting", "Combate com Armas Grandes", "Combate com Armas Pesadas", "Luta com Armas Grandes"] },
   greatWeaponMaster: { label: "Great Weapon Master / Mestre de Armas Grandes (2024)", names: ["Great Weapon Master", "Mestre de Armas Grandes", "Mestre em Armas Grandes", "Mestre de Armas Pesadas"] },
   dueling: { label: "Dueling / Duelismo (2024)", names: ["Dueling", "Duelismo", "Duelo"] },

@@ -2,6 +2,7 @@ import { ID, PRESETS, eligible, validEffect, bonusOptions } from "./core.mjs";
 import { registerAutomatic, initializeSettings } from "./spells.mjs";
 import { ELEMENTALS, elementalFormula, withinEmanation, chooseElement } from "./elementals.mjs";
 import { registerFighting } from "./fighting.mjs";
+import { preyCandidate, preyRoll, releasePrey, registerPreySocket } from "./prey.mjs";
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const report = error => { console.error(ID, error); ui.notifications.error(`Marcas Vinculadas: ${error.message}`); };
@@ -49,7 +50,9 @@ export async function addBonus(workflow) {
       if (await concentrationAlive(mark.concentrationUuid) && withinEmanation(workflow, target)) matches.push({ effect, mark });
     }
   }
-  if (!matches.length) return;
+  const prey = targets.length === 1 && isAttack && (hits.has(targets[0].document?.uuid ?? targets[0].uuid) || manualHits)
+    ? preyCandidate(workflow,targets[0]) : null;
+  if (!matches.length && !prey) return;
   if (targets.length !== 1) {
     ui.notifications.warn("Marcas Vinculadas: faça uma rolagem por alvo para incluir o bônus da marca.");
     return;
@@ -61,6 +64,7 @@ export async function addBonus(workflow) {
   if (previous?.baseRolls === baseRolls) return;
   const state = { baseRolls, rolls: [] };
   seen.set(workflow, state);
+  let preyClaim;
   try {
     if (isAttack && !hits.has(targets[0].document?.uuid ?? targets[0].uuid)) {
       let success = workflow.attackRoll?.isSuccess;
@@ -91,9 +95,14 @@ export async function addBonus(workflow) {
       await roll.evaluate();
       state.rolls.push(roll);
     }
+    if (prey) {
+      preyClaim = await preyRoll(workflow,prey);
+      if (preyClaim) state.rolls.push(preyClaim.roll);
+    }
     await workflow.setBonusDamageRolls([...existing, ...state.rolls]);
   } catch (error) {
     seen.delete(workflow);
+    await releasePrey(preyClaim);
     throw error;
   }
 }
@@ -187,7 +196,9 @@ export async function openMenu() {
 }
 
 Hooks.once("init", initializeSettings);
+Hooks.once("socketlib.ready", registerPreySocket);
 Hooks.once("ready", () => {
+  registerPreySocket();
   const module = game.modules.get(ID);
   module.api = { openMenu: () => openMenu().catch(report), applyMark, cleanup, presets: PRESETS };
   if (game.system.id !== "dnd5e" || !game.modules.get("midi-qol")?.active) {

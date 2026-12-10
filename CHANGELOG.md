@@ -1,5 +1,13 @@
 # Histórico
 
+## 0.6.0 — 2026-12-10
+
+- Hunter’s Prey / Colossus Slayer: 1d8 ao acertar com arma um alvo já ferido, uma vez por turno do combate, incluindo ataques de oportunidade em turnos de terceiros.
+- Reconhecimento de nomes em seis idiomas e títulos combinados; confirmação da opção quando o item contém Hunter’s Prey genérico. Configuração pelo botão Combate.
+- Registro persistente e pedidos serializados no mestre ativo via socketlib; sem reset indevido ao recarregar, trocar de alvo ou rerrolar dano.
+- PV anteriores ao dano, crítico, comparação independente dos PV temporários e preservação dos bônus existentes. Fora de combate, uso manual com aviso.
+- 134 testes simulados aprovados. Leia HUNTERS-PREY.md; ainda sem validação em sessão real de Foundry.
+
 ## 0.5.0 — 2026-11-19
 
 - Cinco perfis de combate 2024: Great Weapon Fighting, Great Weapon Master, Duelismo, Armas de Arremesso e Duas Armas, sem macros na ficha.
