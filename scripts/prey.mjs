@@ -1,4 +1,5 @@
 import { ID, normalize, bonusOptions } from "./core.mjs";
+import { registerOpportunitySocket } from "./opportunity.mjs";
 
 export const PREY_NAMES = {
   parent: ["Hunter's Prey", "Presa do Caçador", "Presa do Predador", "El cazador y la presa", "Proie du chasseur", "Beute des Jägers", "Preda del cacciatore"],
@@ -99,6 +100,7 @@ export function registerPreySocket() {
   if (socket || !globalThis.socketlib) return;
   socket = socketlib.registerModule(ID);
   socket.register("preyUsage",handlePreyUsage);
+  registerOpportunitySocket(socket);
 }
 
 async function usage(request) {

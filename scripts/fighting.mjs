@@ -70,7 +70,7 @@ export function ownTurn(workflow) {
 
 export async function prepareFighting(workflow, activity, config) {
   config[ID] = { ...(config[ID] ?? {}), heavyAttack: false };
-  if (!workflow || workflow.aborted || workflow.abort) return;
+  if (!workflow || workflow.aborted || workflow.abort || workflow.workflowOptions?.sbmOpportunity) return;
   const weapon = weaponContext(activity, workflow.attackMode);
   if (!weapon || !fightingFeatures(workflow.actor).has("greatWeaponMaster") || !has(weapon.properties,"hvy")) return;
   const activation = activity.activation?.type;

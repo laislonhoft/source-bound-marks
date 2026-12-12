@@ -3,6 +3,7 @@ import { registerAutomatic, initializeSettings } from "./spells.mjs";
 import { ELEMENTALS, elementalFormula, withinEmanation, chooseElement } from "./elementals.mjs";
 import { registerFighting } from "./fighting.mjs";
 import { preyCandidate, preyRoll, releasePrey, registerPreySocket } from "./prey.mjs";
+import { initializeOpportunity, registerOpportunity, ignoreNextOpportunity } from "./opportunity.mjs";
 
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const report = error => { console.error(ID, error); ui.notifications.error(`Marcas Vinculadas: ${error.message}`); };
@@ -196,11 +197,12 @@ export async function openMenu() {
 }
 
 Hooks.once("init", initializeSettings);
+Hooks.once("init", initializeOpportunity);
 Hooks.once("socketlib.ready", registerPreySocket);
 Hooks.once("ready", () => {
   registerPreySocket();
   const module = game.modules.get(ID);
-  module.api = { openMenu: () => openMenu().catch(report), applyMark, cleanup, presets: PRESETS };
+  module.api = { openMenu: () => openMenu().catch(report), applyMark, cleanup, presets: PRESETS, ignoreNextOpportunity };
   if (game.system.id !== "dnd5e" || !game.modules.get("midi-qol")?.active) {
     ui.notifications.error("Marcas Vinculadas requer D&D 5e e Midi-QOL ativo.");
     return;
@@ -208,6 +210,7 @@ Hooks.once("ready", () => {
   Hooks.on("midi-qol.DamageRollComplete", workflow => addBonus(workflow).catch(report));
   registerAutomatic({ applyMark, report });
   registerFighting(report);
+  registerOpportunity(report);
   Hooks.on("deleteActiveEffect", scheduleCleanup);
   Hooks.on("updateActiveEffect", scheduleCleanup);
   Hooks.on("updateWorldTime", scheduleCleanup);

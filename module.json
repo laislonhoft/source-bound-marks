@@ -1,11 +1,11 @@
 {
   "id": "source-bound-marks",
   "title": "Marcas Vinculadas — D&D 5e",
-  "description": "Marcas, Elementais Menores, estilos de luta e Hunter’s Prey / Colossus Slayer. Magias em 10 idiomas; interface em português. Requer Midi-QOL e socketlib.",
-  "version": "0.6.0",
+  "description": "Marcas, Elementais Menores, estilos de luta, Colossus Slayer e ofertas de ataque de oportunidade com escolha da arma. Magias em 10 idiomas; interface em português. Requer Midi-QOL e socketlib.",
+  "version": "0.7.0",
   "url": "https://github.com/laislonhoft/source-bound-marks",
   "manifest": "https://github.com/laislonhoft/source-bound-marks/releases/latest/download/module.json",
-  "download": "https://github.com/laislonhoft/source-bound-marks/releases/download/v0.6.0/source-bound-marks.zip",
+  "download": "https://github.com/laislonhoft/source-bound-marks/releases/download/v0.7.0/source-bound-marks.zip",
   "compatibility": {
     "minimum": "14.369",
     "maximum": "14.999"

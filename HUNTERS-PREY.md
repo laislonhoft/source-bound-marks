@@ -25,7 +25,7 @@ Não é necessário que o atacante seja o combatente ativo. Erros, falhas críti
 
 O mestre ativo serializa os pedidos e salva o registro nas flags do ator, incluindo atores sintéticos. Recarregar a página não zera o uso. Voltar o rastreador para um turno já usado também não libera outro bônus. Rerrolar o mesmo workflow substitui seu dado adicional, sem gastar outro uso. Uma falha ao incluir um bônus novo devolve a reserva.
 
-**Fora de combate:** não há turno confiável para controlar o limite; o módulo avisa e deixa o bônus manual. O rastreador deve corresponder ao combate sendo resolvido. Em rolagens coletivas, faça um ataque por alvo. O módulo não concede ataques de oportunidade nem controla reações.
+**Fora de combate:** não há turno confiável para controlar o limite; o módulo avisa e deixa o bônus manual. O rastreador deve corresponder ao combate sendo resolvido. Em rolagens coletivas, faça um ataque por alvo. A partir da 0.7.0, a função opcional de [ataques de oportunidade](OPPORTUNITY.md) oferece a arma e controla a reação separadamente.
 
 O uso é registrado quando o bônus entra na rolagem, não quando o mestre confirma a alteração dos PV. Desfazer dano pelo Midi não desfaz automaticamente esse registro. Um encerramento inesperado do cliente depois da reserva pode manter o uso consumido; nesses casos, o mestre deve resolver o bônus manualmente. Nenhum PV é alterado diretamente por esta integração.
 
@@ -53,4 +53,4 @@ Ao trocar a opção de Hunter's Prey após descansar, atualize **Combate → Des
 - Traduções oficiais: SRD 5.2.1 em [espanhol](https://media.dndbeyond.com/compendium-images/srd/5.2/SP_SRD_CC_v5.2.1.pdf), [francês](https://media.dndbeyond.com/compendium-images/srd/5.2/FR_SRD_CC_v5.2.1.pdf), [alemão](https://media.dndbeyond.com/compendium-images/srd/5.2/DE_SRD_CC_v5.2.1.pdf) e [italiano](https://media.dndbeyond.com/compendium-images/srd/5.2/IT_SRD_CC_v5.2.1.pdf).
 - Português: variantes de compatibilidade e [tradução comunitária Sombra e Luz do SRD](https://sombraluz.com.br/livros/regras-srd/pdf), que usa Caçador de Colossos. Nem todo alias é uma tradução oficial da Wizards.
 
-134 testes locais de lógica e integração simulada no módulo, cobrindo turno próprio e de terceiros, alvos distintos, pedidos simultâneos, PV cheios/feridos, crítico, rerrolagem, seleção da opção e autorização. Ainda requer validação em sessão real do Foundry.
+Na versão 0.6.0, 134 testes locais de lógica e integração simulada no módulo, cobrindo turno próprio e de terceiros, alvos distintos, pedidos simultâneos, PV cheios/feridos, crítico, rerrolagem, seleção da opção e autorização. Ainda requer validação em sessão real do Foundry.

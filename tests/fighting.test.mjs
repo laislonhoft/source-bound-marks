@@ -79,10 +79,11 @@ test("GWM confirms Attack action once and adds proficiency on every separate att
   buildFightingDamage(process,roll);buildFightingDamage(process,roll);assert.equal(roll.data.sbmFighting.heavyWeaponMastery,4);
   const other={...workflow};const next={subject:activity,attackMode:"twoHanded"};await prepareFighting(other,activity,next);assert.equal(next[ID].heavyAttack,true);assert.equal(prompts(),2);
 });
-for(const reason of ["reaction","bonus","otherTurn","notHeavy","offhand","decline","abortDuringPrompt"]){
+for(const reason of ["reaction","opportunityOwnTurn","bonus","otherTurn","notHeavy","offhand","decline","abortDuringPrompt"]){
   test(`GWM excludes ${reason}`,async()=>{
     const {workflow,activity,process,item,roll}=setup(["greatWeaponMaster"]);
     if(reason==="reaction"||reason==="bonus")activity.activation.type=reason;
+    if(reason==="opportunityOwnTurn")workflow.workflowOptions={sbmOpportunity:{id:"opportunity"}};
     if(reason==="otherTurn")game.combat.combatant.tokenId="other";
     if(reason==="notHeavy")item.system.properties.clear();
     if(reason==="offhand")workflow.attackMode="oneHanded-offhand";

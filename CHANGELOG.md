@@ -1,5 +1,14 @@
 # Histórico
 
+## 0.7.0 — 2026-12-12
+
+- Ofertas opcionais de ataque de oportunidade ao sair do alcance corpo a corpo, com escolha da arma pelo jogador e uso normal pelo Midi-QOL. Sem jogador proprietário conectado, a oferta vai ao mestre.
+- Movimento interrompido dentro do alcance; aceitar mantém a parada para resolução do ataque, recusar permite concluir o caminho. Rotas com pontos intermediários são preservadas.
+- Reação registrada no ator até seu próximo turno, reservas contra ofertas simultâneas, revalidação de posição/turno e verificação de percepção e paredes.
+- Shift+O ignora o próximo movimento manual do token selecionado. Desengajar com identificador técnico, teleporte identificado e movimentos de API não provocam ofertas.
+- GWM 2024 não acrescenta proficiência a AdOs, mesmo no próprio turno. Integração pelo workflow normal permite os bônus elegíveis já existentes.
+- 163 testes simulados aprovados; ainda sem validação em sessão real do Foundry. Função desativada por padrão. Leia OPPORTUNITY.md para ativação e limites.
+
 ## 0.6.0 — 2026-12-10
 
 - Hunter’s Prey / Colossus Slayer: 1d8 ao acertar com arma um alvo já ferido, uma vez por turno do combate, incluindo ataques de oportunidade em turnos de terceiros.
