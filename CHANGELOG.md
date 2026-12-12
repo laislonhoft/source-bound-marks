@@ -1,5 +1,12 @@
 # Histórico
 
+## 0.7.1 — 2026-12-12
+
+- Preenche `compatibility.verified` com `14.369`, a build de Foundry informada na mesa, para remover a compatibilidade indefinida nessa versão.
+- Documenta os requisitos de Foundry, D&D 5e e Midi-QOL e distingue a declaração do manifesto dos testes simulados. Builds mais recentes ainda podem mostrar aviso de verificação pendente.
+- Sem mudanças no funcionamento das automações.
+
+
 ## 0.7.0 — 2026-12-12
 
 - Ofertas opcionais de ataque de oportunidade ao sair do alcance corpo a corpo, com escolha da arma pelo jogador e uso normal pelo Midi-QOL. Sem jogador proprietário conectado, a oferta vai ao mestre.

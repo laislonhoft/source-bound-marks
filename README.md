@@ -1,11 +1,23 @@
 # Marcas Vinculadas — D&D 5e
 
-Versão 0.7.0. Integração atualizada para Foundry VTT 14.369+, D&D 5e 6.0.6+ e Midi-QOL 14.6.4+.
+Versão 0.7.1. Integração atualizada para Foundry VTT 14.369+, D&D 5e 6.0.6+ e Midi-QOL 14.6.4+.
 **Reconhecimento de magias em 10 idiomas: inglês, português, espanhol, francês, alemão, italiano, polonês, russo, japonês e chinês.**
 
 **Spell-name recognition in 10 languages.** Veja a [tabela de nomes e fontes](LANGUAGES.md). A interface continua em português. Sem compilação e sem bibliotecas adicionais às dependências do Midi-QOL.
 
 O Midi-QOL 14.6.4 exige também **DAE 14.6.3+**, socketlib e lib-wrapper. A linha Midi-QOL 14.0.x é para D&D 5e 5.x; a linha 13.x é para Foundry 13. Elas não atendem aos requisitos desta versão.
+
+## Compatibilidade declarada
+
+| Componente | Versão |
+|---|---|
+| Foundry VTT | Mínimo 14.369; `verified: 14.369`; limitado à geração 14 |
+| D&D 5e | 6.0.6+ na geração 6 |
+| Midi-QOL | 14.6.4+ na geração 14 |
+
+O campo `verified` informa ao Foundry a versão de compatibilidade declarada pelo projeto, evitando a indicação indefinida nessa versão. Builds posteriores a 14.369 podem continuar mostrando aviso de versão ainda não verificada. Não há declaração de suporte ao Foundry 13 ou 15.
+
+**Escopo da validação:** revisão de integração e 163 testes simulados aprovados; ainda sem validação completa em sessão real, especialmente da função nova de AdO. A declaração do manifesto não significa certificação pelo Foundry nem teste de todas as combinações de módulos.
 
 ## Ataques de oportunidade com escolha da arma
 
@@ -37,7 +49,7 @@ O ZIP também está disponível na [página de releases](https://github.com/lais
 4. Mantenha Midi-QOL e as dependências dele habilitados, com a automação de acertos, dano e concentração configurada conforme a mesa.
 5. Marque um alvo e use **Hunter's Mark**, **Hex** ou **Bestow Curse** diretamente na ficha. Não é necessário criar macro nem importar outra magia.
 
-Para atualizar, use **Update** no módulo na tela de configuração do Foundry e reinicie o mundo para todos os jogadores. Na instalação manual, extraia o novo ZIP sobre a pasta do módulo com o Foundry fechado. Quem continua no D&D 5e 5.3.x deve manter a versão 0.2.0; a 0.7.0 requer o sistema 6.0.6+ e Midi-QOL 14.6.4+. As marcas existentes não precisam ser recriadas: os dados de origem e concentração foram preservados. A macro antiga pode ser mantida como alternativa manual:
+Para atualizar, use **Update** no módulo na tela de configuração do Foundry e reinicie o mundo para todos os jogadores. Na instalação manual, extraia o novo ZIP sobre a pasta do módulo com o Foundry fechado. Quem continua no D&D 5e 5.3.x deve manter a versão 0.2.0; a 0.7.1 requer o sistema 6.0.6+ e Midi-QOL 14.6.4+. As marcas existentes não precisam ser recriadas: os dados de origem e concentração foram preservados. A macro antiga pode ser mantida como alternativa manual:
 
 ```js
 await game.modules.get("source-bound-marks").api.openMenu();
